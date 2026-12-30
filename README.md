@@ -63,3 +63,21 @@ If you submit the same request with the same idempotency key again, you should r
 
 
 Database unavailable at startup -	Application exits with error
+
+## Run with Docker
+
+Build the image from the repository root:
+
+```sh
+docker build -t customer-processing-api .
+```
+
+Run the API, providing a MongoDB URI that is reachable from inside the container:
+
+```sh
+docker run --rm -p 5000:5000 \
+  -e MONGO_URI=mongodb://host.docker.internal:27017/customer_processing \
+  customer-processing-api
+```
+
+The API listens on port `5000` by default. Override `PORT` and publish the matching container port if needed. The `.env` file is excluded from the image; pass configuration with environment variables or your container platform's secret/configuration mechanism.
